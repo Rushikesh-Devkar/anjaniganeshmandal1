@@ -1,0 +1,8 @@
+{
+  "name": "anjani-ganesh-mandal-root",
+  "private": true,
+  "scripts": {
+    "postinstall": "cd backend && npm install",
+    "start": "cd backend && npm start"
+  }
+}

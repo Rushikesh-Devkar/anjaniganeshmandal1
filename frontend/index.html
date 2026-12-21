@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anjani Putra Hanuman Ganesh Mandal</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="mandal-emblem">🕉️</div>
+      <div class="mandal-name">
+        <h1>अंजनी पुत्र हनुमान गणेश मंडळ</h1>
+        <p>जिजामाता नगर, छत्रपती संभाजीनगर</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <main class="container">
+
+    <section class="dashboard">
+      <div class="card card-vargani">
+        <span class="card-label">Total Vargani (जमा + Pending)</span>
+        <span class="card-value" id="statVargani">₹0</span>
+      </div>
+      <div class="card card-total">
+        <span class="card-label">Total जमा</span>
+        <span class="card-value" id="statTotal">₹0</span>
+      </div>
+      <div class="card card-cash card-clickable" id="cashCard">
+        <span class="card-label">Cash जमा</span>
+        <span class="card-value" id="statCash">₹0</span>
+        <span class="card-hint">तपशील बघण्यासाठी क्लिक करा</span>
+      </div>
+      <div class="card card-online card-clickable" id="onlineCard">
+        <span class="card-label">Online जमा</span>
+        <span class="card-value" id="statOnline">₹0</span>
+        <span class="card-hint">तपशील बघण्यासाठी क्लिक करा</span>
+      </div>
+      <div class="card card-pending">
+        <span class="card-label">Pending</span>
+        <span class="card-value" id="statPending">₹0</span>
+      </div>
+      <div class="card card-expense">
+        <span class="card-label">Total Expense</span>
+        <span class="card-value" id="statExpense">₹0</span>
+      </div>
+      <div class="card card-balance">
+        <span class="card-label">Current Balance</span>
+        <span class="card-value" id="statBalance">₹0</span>
+      </div>
+    </section>
+
+    <!-- ===================== TABS ===================== -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="vargani">वर्गणी</button>
+      <button class="tab-btn" data-tab="expense">खर्च</button>
+    </nav>
+
+    <!-- ===================== VARGANI TAB ===================== -->
+    <section id="tab-vargani" class="tab-panel active">
+
+      <div class="panel-head">
+        <h2 id="varganiFormTitle">वर्गणी जमा करा</h2>
+        <button class="btn btn-primary" id="openVarganiForm">+ नवीन वर्गणी</button>
+      </div>
+
+      <form id="varganiForm" class="form-card hidden">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>वर्गणी देणाऱ्याचे नाव *</label>
+            <input type="text" id="donorName" required placeholder="उदा. राहुल पाटील" />
+          </div>
+          <div class="form-field">
+            <label>मोबाईल नंबर</label>
+            <input type="text" id="mobile" placeholder="10 अंकी नंबर" />
+          </div>
+          <div class="form-field form-field-wide">
+            <label>पत्ता</label>
+            <input type="text" id="address" placeholder="पत्ता" />
+          </div>
+          <div class="form-field">
+            <label>रक्कम (₹) *</label>
+            <input type="number" id="amount" required min="1" placeholder="0" />
+          </div>
+          <div class="form-field">
+            <label>पेमेंट मोड *</label>
+            <select id="paymentMode" required>
+              <option value="Cash">Cash</option>
+              <option value="Online">Online</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>वर्गणी कोणी जमा केली *</label>
+            <input type="text" id="collectedBy" required placeholder="उदा. अनिल" />
+          </div>
+          <div class="form-field">
+            <label>तारीख *</label>
+            <input type="date" id="varganiDate" required />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="varganiSubmitBtn">Save करा</button>
+          <button type="button" class="btn btn-secondary" id="cancelVarganiForm">रद्द करा</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>नाव</th>
+              <th>मोबाईल</th>
+              <th>रक्कम</th>
+              <th>मोड</th>
+              <th>जमा करणारा</th>
+              <th>तारीख</th>
+              <th>स्टेटस</th>
+              <th>क्रिया</th>
+            </tr>
+          </thead>
+          <tbody id="varganiTableBody">
+            <tr><td colspan="8" class="empty-row">डेटा लोड होत आहे...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================== EXPENSE TAB ===================== -->
+    <section id="tab-expense" class="tab-panel">
+
+      <div class="panel-head">
+        <h2>खर्चाची नोंद</h2>
+        <button class="btn btn-primary" id="openExpenseForm">+ नवीन खर्च</button>
+      </div>
+
+      <form id="expenseForm" class="form-card hidden">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>खर्च करणाऱ्याचे नाव *</label>
+            <input type="text" id="spentBy" required placeholder="उदा. अनिल" />
+          </div>
+          <div class="form-field">
+            <label>खर्च कशासाठी *</label>
+            <input type="text" id="purpose" required placeholder="उदा. डेकोरेशन साहित्य" />
+          </div>
+          <div class="form-field">
+            <label>रक्कम (₹) *</label>
+            <input type="number" id="expenseAmount" required min="1" placeholder="0" />
+          </div>
+          <div class="form-field">
+            <label>पैसे कोणत्या मधून खर्च केले *</label>
+            <select id="expensePaymentMode" required>
+              <option value="Cash">Cash</option>
+              <option value="Online">Online</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>तारीख *</label>
+            <input type="date" id="expenseDate" required />
+          </div>
+          <div class="form-field form-field-wide">
+            <label>तपशील</label>
+            <input type="text" id="description" placeholder="अतिरिक्त माहिती (ऐच्छिक)" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save करा</button>
+          <button type="button" class="btn btn-secondary" id="cancelExpenseForm">रद्द करा</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>खर्च करणारा</th>
+              <th>कारण</th>
+              <th>रक्कम</th>
+              <th>मोड</th>
+              <th>तारीख</th>
+              <th>तपशील</th>
+              <th>क्रिया</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTableBody">
+            <tr><td colspan="6" class="empty-row">डेटा लोड होत आहे...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== DETAIL MODAL ===================== -->
+  <div id="detailModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">तपशील</h3>
+        <button id="modalClose" class="modal-close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
